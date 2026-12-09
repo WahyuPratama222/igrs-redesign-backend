@@ -71,7 +71,7 @@ export class NewsService {
         thumbnail_caption: true,
         type: true,
         published_at: true,
-      }
+      },
     });
 
     if (!news) {
@@ -79,7 +79,9 @@ export class NewsService {
       throw new NotFoundException(`Berita "${slug}" tidak ditemukan`);
     }
 
-    this.logger.log(`News with slug ${slug} fetched in ${Date.now() - start}ms`);
+    this.logger.log(
+      `News with slug ${slug} fetched in ${Date.now() - start}ms`,
+    );
     return news;
   }
 }

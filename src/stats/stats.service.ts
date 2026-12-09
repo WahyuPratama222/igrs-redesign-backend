@@ -50,9 +50,9 @@ export class StatsService {
       if (code) {
         distribution[code] = item._count.id;
       }
-    } 
+    }
 
-   const ORDER = ['SU', '3+', '7+', '13+', '18+'];
+    const ORDER = ['SU', '3+', '7+', '13+', '18+'];
     const sortedDistribution: Record<string, number> = {};
     ORDER.forEach((code) => {
       sortedDistribution[code] = distribution[code] ?? 0;
