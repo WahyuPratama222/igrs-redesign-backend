@@ -1,0 +1,26 @@
+version: 2
+updates:
+  # Project dependencies (reads package.json and package-lock.json)
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      # Bundle minor and patch bumps into one PR to avoid PR spam
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch
+    ignore:
+      # Prisma major upgrades need manual migration, skip them
+      - dependency-name: "prisma"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@prisma/client"
+        update-types: ["version-update:semver-major"]
+
+  # Keep the actions used in workflows up to date
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
